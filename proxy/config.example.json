@@ -1,0 +1,24 @@
+{
+  "mode": "rule",
+  "ipv6": false,
+  "log-level": "warning",
+  "external-controller-unix": "/run/jz-mihomo.sock",
+  "listeners": [
+    {"name": "jz-mixed", "type": "mixed", "listen": "127.0.0.1", "port": 17890},
+    {"name": "jz-hotspot", "type": "tproxy", "listen": "192.168.75.1", "port": 17894}
+  ],
+  "dns": {
+    "enable": true,
+    "listen": "192.168.75.1:17853",
+    "enhanced-mode": "redir-host",
+    "default-nameserver": ["223.5.5.5"],
+    "nameserver": ["https://dns.alidns.com/dns-query"],
+    "proxy-server-nameserver": ["223.5.5.5", "119.29.29.29"]
+  },
+  "sniffer": {
+    "enable": true,
+    "sniff": {"TLS": {"ports": [443]}, "HTTP": {"ports": [80]}, "QUIC": {"ports": [443]}}
+  },
+  "x-jz-profiles": {"profiles": {}, "active": null, "previous": null},
+  "rules": ["MATCH,DIRECT"]
+}

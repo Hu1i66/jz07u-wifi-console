@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8fa"><title>JZ07U 管理台 · 网络</title>
+<link rel="stylesheet" href="/console.css"><link rel="stylesheet" href="/proxy-extra.css"><link rel="stylesheet" href="/comm-extra.css">
+<script defer src="/console.js"></script><script defer src="/network-extra.js"></script><script defer src="/proxy-extra.js"></script><script defer src="/comm-extra.js"></script><script defer src="/magpie-extra.js"></script><script defer src="/pi-extra.js"></script>
+</head><body><svg class="symbols" aria-hidden="true">
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M3 20v-3m6 3v-7m6 7V9m6 11V4"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12.5a9 9 0 0 1 12 0m-9 3a4.5 4.5 0 0 1 6 0M12 19h.01"/></symbol>
+  <symbol id="i-proxy" viewBox="0 0 24 24"><path d="M3 7h16m-4-4 4 4-4 4M21 17H5m4-4-4 4 4 4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5m3.7-3.7a7 7 0 1 0 0 7.4L20 14"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3v-6a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3zM7 9h9m-9 4h6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h3a2 2 0 0 1 2 2v7a3 3 0 0 0 3 3h2m-5-6v-4a3 3 0 0 1 3-3h2"/></symbol>
+  <symbol id="i-maintain" viewBox="0 0 24 24"><path d="M9 3h6m-3 0v4m-7-1 2 2m10 0 2-2"/><circle cx="12" cy="14" r="7"/><path d="M12 11v4l2 1"/></symbol>
+  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 18a8.8 8.8 0 1 1 16 0M12 14l4-5M3 18h3m12 0h3"/><circle cx="12" cy="14" r="1"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0zM12 10v7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 6-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m5 0 1-1a3.5 3.5 0 1 1 5 5l-4 4a3.5 3.5 0 0 1-5 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m7 0v5H5V7h5"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="11" rx="1.5"/><path d="M3 19.5h18m-16-4-2 4m16-4 2 4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m16 3 5 5M4 20l5-.9L21 7a2 2 0 0 0-4-4L5 15z"/></symbol>
+  <symbol id="i-controls" viewBox="0 0 24 24"><path d="M3 7h5m6 0h7M3 17h10m6 0h2"/><circle cx="11" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+</svg>
+<header class="site-header"><div class="topbar"><a class="brand" href="#network"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="var(--ink)"/><path d="M12 17.5h10.5a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2v-4.5a2 2 0 0 1 2-2zM9 20H6.8v3.5H9m13.5-9.5a6 6 0 0 0-4.3-1.8m7.4-1.2A10 10 0 0 0 18.2 8m2.3 13.7h.1" fill="none" stroke="#fff" stroke-width="1.65" stroke-linecap="round"/></svg>JZ07U 管理台</a>
+<dl class="metrics"><div class="metric"><dt>4G 信号<svg class="ico signal-bars" id="signal-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-3"/><path d="M9 20v-7"/><path d="M15 20V9"/><path d="M21 20V4"/></svg></dt><dd id="signal">—</dd></div><div class="metric"><dt>电量<svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg></dt><dd id="battery">—</dd></div><div class="metric"><dt>芯片温度<svg class="ico" aria-hidden="true"><use href="#i-temp"/></svg></dt><dd id="soc">—</dd></div><div class="metric"><dt>直连延迟<svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg></dt><dd id="latency">—</dd></div><div class="metric"><dt>CPU<svg class="ico" aria-hidden="true"><use href="#i-controls"/></svg></dt><dd id="cpu">—</dd></div><div class="metric"><dt>内存<svg class="ico" aria-hidden="true"><use href="#i-controls"/></svg></dt><dd id="ram">—</dd></div></dl><div class="services"><a class="service" href="#network"><b><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-Fi</b><small id="top-wifi">—</small></a><a class="service" href="#proxy"><b><svg class="ico" aria-hidden="true"><use href="#i-proxy"/></svg>Mihomo</b><small id="top-proxy">—</small></a></div><span class="status device-state"><i id="status-dot" class="dot"></i><span id="status" role="status">读取中</span></span></div><div class="route-line" aria-hidden="true">
+  <svg><path d="M4 5H31l4-4h34l4 4h44l4 4h22l4-4"/><line x1="147" y1="5" x2="100%" y2="5"/><circle cx="3" cy="5" r="2"/><circle cx="70%" cy="5" r="2"/><circle cx="100%" cy="5" r="2"/></svg>
+</div>
+</header>
+<main class="shell"><nav class="tabs" aria-label="管理页面"><span class="nav-highlight" aria-hidden="true"></span><a class="nav-item" data-page="network" href="#network"><svg class="ico" aria-hidden="true"><use href="#i-signal"/></svg>网络</a><a class="nav-item" data-page="proxy" href="#proxy"><svg class="ico" aria-hidden="true"><use href="#i-proxy"/></svg>代理</a><a class="nav-item" data-page="communication" href="#communication"><svg class="ico" aria-hidden="true"><use href="#i-message"/></svg>通信</a><a class="nav-item" data-page="magpie" href="#magpie"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg>Magpie</a><a class="nav-item" data-page="maintain" href="#maintain"><svg class="ico" aria-hidden="true"><use href="#i-maintain"/></svg>维护</a></nav>
+<section id="network" class="page" aria-label="网络"><div class="network-grid">
+<article class="network-pane cellular"><div class="work-head"><h2 class="art-heading sim">蜂窝上网</h2><span class="status"><i class="dot" id="cell-dot"></i><span id="cell">—</span></span></div>
+<div class="carrier"><span class="carrier-icon"><svg class="ico" aria-hidden="true"><use href="#i-signal"/></svg></span><div><strong id="carrier">蜂窝网络</strong><small>LTE · rmnet0</small></div></div><div id="network-extra"><div id="net-usage"></div><details class="ledger"><summary>整机累计流量 <strong id="total">—</strong></summary><dl class="readings"><div><dt>下载</dt><dd id="downloaded">—</dd></div><div><dt>上传</dt><dd id="uploaded">—</dd></div></dl><small id="traffic-status"></small></details><div id="net-speed"></div></div>
+</article>
+<article class="network-pane wireless"><div class="work-head"><h2 class="art-heading hotspot">Wi-Fi 热点</h2><button id="net-hotspot-edit" class="btn primary" type="button"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>热点设置</button></div>
+<div class="identity"><strong id="ssid">—</strong><small id="channel">—</small></div>
+<div class="topology-scroll"><div class="topology-stage" id="topology-stage"><svg id="topology-links" class="topology-links" aria-hidden="true"></svg>
+<div class="topology-hub"><span class="sprite hub-art" aria-hidden="true"></span><strong>JZ07U</strong></div>
+<div id="topology-clients"></div><p id="clients-empty">正在读取在线设备</p></div></div>
+<footer class="legend"><span id="clients-count">—</span><span>↓ 下行</span><span>↑ 上行</span></footer></article>
+<article class="network-pane device-pane"><div class="work-head"><h2>速率与设备</h2></div>
+<div class="rates"><h3>整机蜂窝速率</h3><dl class="readings"><div><dt>下行</dt><dd id="down">—</dd></div><div><dt>上行</dt><dd id="up">—</dd></div></dl></div><div id="network-devices-extra"><div id="net-device-list"></div></div></article>
+</div></section>
+<section id="proxy" class="page" hidden aria-label="代理"><div id="proxy-extra"></div><section class="panel proxy-panel"><div class="work-head"><h2>设备代理</h2><small id="proxy-status">读取中</small></div><div id="proxy-controls"></div></section></section>
+<section id="communication" class="page" hidden aria-label="通信"><div id="comm-extra"></div></section>
+<section id="magpie" class="page" hidden aria-label="Magpie"><div id="magpie-extra"></div></section>
+<section id="maintain" class="page" hidden aria-label="维护">
+<section class="panel pi-management" aria-label="树莓派管理">
+  <div id="pi-entry" class="work-head"><h2>树莓派管理</h2><a href="http://192.0.2.10:18772/pi/" target="_blank" rel="noopener">独立打开</a></div>
+  <p id="pi-entry-status" class="muted" role="status">正在连接树莓派…</p>
+</section>
+<div class="maintenance-grid"><section class="panel"><div class="work-head"><h2>设备运行状态</h2><span class="muted">JZ07U</span></div>
+<dl class="system-list"><div><dt>运行时长</dt><dd id="uptime">—</dd></div><div><dt>电池状态</dt><dd id="charging">—</dd></div><div><dt>电池温度</dt><dd id="battery-temp">—</dd></div><div><dt>内存用量</dt><dd id="maint-ram">—</dd></div><div><dt>芯片温度</dt><dd id="maint-soc">—</dd></div><div><dt>热点</dt><dd id="maint-wifi">—</dd></div><div><dt>代理出口</dt><dd id="maint-proxy">—</dd></div></dl></section>
+<section class="panel"><div class="work-head"><h2>故障时间线</h2><select id="event-period" aria-label="时间线范围"><option value="24">近 24 小时</option><option value="168">近 7 天</option></select></div><p class="muted" id="timeline-status" role="status">读取中</p><ol id="timeline" class="timeline"></ol></section></div><div id="maintenance-extra"></div></section>
+</main></body></html>
